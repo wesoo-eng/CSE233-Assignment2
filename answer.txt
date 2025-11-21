@@ -1,0 +1,130 @@
+#include <stdio.h>
+#include <unistd.h>
+
+int main() {
+    pid_t pid = fork();
+    if (pid == 0) {
+        printf("This is the child process. PID: %d\n", getpid());
+    } else if (pid > 0) {
+        printf("This is the parent process. PID: %d\n", getpid());
+    } else {
+        printf("Fork failed!\n");
+    }
+    return 0;
+}
+##fork()
+
+Purpose:
+Demonstrates creating a new process (Child Process) using the fork() system call.
+
+Code Explanation:
+
+fork() returns 0 to the Child Process and the Child’s PID to the Parent Process.
+
+If fork() returns 0 → This is the Child Process and it prints its PID.
+
+If fork() returns >0 → This is the Parent Process and it prints its PID.
+
+If fork() returns <0 → Fork failed.
+
+
+#################
+#include <stdio.h>
+#include <unistd.h>
+
+int main() {
+    printf("Starting sleep process in background...\n");
+    system("sleep 300 &");
+    printf("Process started in background.\n");
+    system("jobs");
+    return 0;
+}
+##Background Execution
+
+Purpose:
+Demonstrates running a process in the background (sleep 300 &).
+
+Code Explanation:
+
+system("sleep 300 &") starts a background process.
+
+Prints a message confirming that the process has started.
+
+Users can manually check background processes with jobs or ps aux | grep sleep.
+################
+#include <stdio.h>
+#include <stdlib.h>
+
+int main() {
+    printf("Starting sleep process...\n");
+    system("sleep 300 &");
+    system("ps aux | grep sleep");
+    printf("Pausing process...\n");
+    system("kill -STOP $(pgrep sleep)");
+    printf("Process paused. Resuming...\n");
+    system("kill -CONT $(pgrep sleep)");
+    system("ps aux | grep sleep");
+    return 0;
+}
+##Stop/Resume Process
+
+Purpose:
+Demonstrates how to pause and resume a running process using signals.
+
+Code Explanation:
+
+Start sleep 300 & in the background.
+
+Display the process using ps aux | grep sleep.
+
+kill -STOP <PID> pauses the process.
+
+kill -CONT <PID> resumes the process.
+######################
+_linker_file1.c
+
+#include <stdio.h>
+
+void hello() {
+    printf("Hello from file1!\n");
+}
+
+linker_file2.c
+
+void hello();
+
+int main() {
+    hello();
+    return 0;
+}
+##Linker (file1.c + file2.c)
+
+Purpose:
+Demonstrates how the Linker combines multiple C files into a single executable.
+
+Code Explanation:
+
+file1.c contains the function hello() that prints a message.
+
+file2.c calls the function hello().
+
+When compiling both files together, the Linker merges them into a single executable.
+###########
+exercise6_loader.c
+
+#include <stdio.h>
+
+int main() {
+    printf("This is a simple program.\n");
+    return 0;
+}
+##Loader
+
+Purpose:
+Demonstrates how the Loader loads an executable into memory and loads dynamic libraries.
+
+Code Explanation:
+
+The program prints a simple message.
+
+After compiling, you can use ldd exercise6 to see which shared libraries are dynamically loaded.
